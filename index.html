@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מונה לחיצות — הדגמת HTML ו-JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 48px 16px;
+    }
+
+    .card {
+      max-width: 420px;
+      margin: auto;
+      padding: 32px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px #0f172a18;
+    }
+
+    #count {
+      font-size: 72px;
+      font-weight: bold;
+      margin: 24px;
+      color: #2563eb;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 20px;
+      margin: 4px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: #2563eb;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1d4ed8; }
+    .reset { background: #64748b; }
+    .reset:hover { background: #475569; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>מונה לחיצות</h1>
+    <p>לחצו על הכפתורים ושימו לב איך JavaScript משנה את המספר.</p>
+    <div id="count">0</div>
+    <button id="plus">הוסיפו 1</button>
+    <button id="minus">הפחיתו 1</button>
+    <button id="reset" class="reset">איפוס</button>
+  </main>
+
+  <script>
+    let count = 0;
+    const countDisplay = document.getElementById('count');
+
+    document.getElementById('plus').addEventListener('click', () => {
+      count++;
+      countDisplay.textContent = count;
+    });
+
+    document.getElementById('minus').addEventListener('click', () => {
+      count--;
+      countDisplay.textContent = count;
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      count = 0;
+      countDisplay.textContent = count;
+    });
+  </script>
+</body>
+</html>
